@@ -1,5 +1,6 @@
 
-![image.png](https://gcore.jsdelivr.net/gh/yyu-jx/blog-images@main/images/20261202214737434.png)
+![image.png](https://gcore.jsdelivr.net/gh/yyu-jx/blog-images@main/images/20261202214835146.png)
+
 
 RocketMQ 的架构设计充分体现了高可用、高并发、高扩展性的分布式系统设计理念，整体组成如下：
 
@@ -26,4 +27,30 @@ RocketMQ 的架构设计充分体现了高可用、高并发、高扩展性的�
         - **Broker 管理**：接收 Broker 心跳，维护 Broker 的路由元数据。
         - **路由推送**：Producer / Consumer 在启动时，会连接到 NameServer 主动获取最新路由地址信息。
     - **生产环境部署**：线上环境中，集群推荐部署多个 NameServer 节点（通常 2-4 台），避免单点故障，客户端随机选择节点访问。
+
 - **MessageQueue（消息队列）**：消息存储和分发的最小单元。每个 Topic 可以分配多个 MessageQueue，每个 MessageQueue 都属于一个特定的 Broker。Producer 发送消息时，RocketMQ 通过负载均衡策略选择合适的 MessageQueue 进行投递。
+
+
+##  MQ 是如何流转的
+
+![image.png](https://gcore.jsdelivr.net/gh/yyu-jx/blog-images@main/images/20261202221032128.png)
+
+
+**消息发送**：
+
+- Producer 从 NameServer 获取 Broker 列表。
+- 通过轮询或自定义策略选择 Broker，发送消息给 Broker。
+
+**消息存储**：
+
+- Broker 收到消息后，先写入 CommitLog。
+- 异步构建 ConsumeQueue（存储逻辑队列的物理偏移量）和 IndexFile（支持Key查询），以便于消费者快速检索消息。
+
+**消息消费**：
+
+- Consumer 拉取或接收消息，并在消费成功后更新消费位点。
+- 消费失败时，Broker 将消息转入延迟队列，重新投递给 Consumer。若超出最大重试次数，消息将进入死信队列（DLQ），防止影响其他消息的正常消费。
+
+**消息确认（ACK）**：
+
+- 消费成功后，Consumer 更新消费进度到 Broker，确保消息不被重复消费。
