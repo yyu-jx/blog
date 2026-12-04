@@ -8,7 +8,7 @@ layout: home # 指定使用 VitePress 的特殊首页布局
 hero:
   name: "07的发呆" # 你的网站主标题
   text: "随机存档一些错觉" # 主标题下的副标题
-  tagline: 无论云泥意贯一 # 标语
+  tagline:  # 标语
   # 注意 actions 的缩进，它必须和 name, text, image 等对齐
 # --- END: 这是为您新增的样式配置 ---
   actions:

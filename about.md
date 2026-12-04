@@ -181,8 +181,8 @@ const techGroups = [
     <img :src="imageUrl('logo.png')" alt="Lizzy的头像" class="profile-avatar">
 <!-- 个人介绍 -->
     <div class="profile-info">
-      <h1>Gnsan</h1>
-      <p>大二在读</p>
+      <h1>Yulian</h1>
+      <p>大三在读</p>
       <p>主攻方向: 全栈，agent</p>
     </div>
   </div>
