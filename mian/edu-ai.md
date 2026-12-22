@@ -27,6 +27,7 @@
 
 sql alchemy  Pydantic  
 
+
 `python-docx`  PaddleOCR MinerU
 
 ### **29. 如何实现论文智能排版？**
